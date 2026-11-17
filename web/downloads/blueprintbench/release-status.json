@@ -22,9 +22,18 @@
       "independently_validated": false,
       "evidence": "internal_tests/2026-11-12-local-agent",
       "observation_revision": "2026-11-12.2"
+    },
+    "local_review_agent_end_to_end": {
+      "status": "internal_development",
+      "recorded_date": "2026-11-14",
+      "evidence": "internal_tests/2026-11-14-review-agent",
+      "assigned_cases": 6,
+      "advisory_contract_valid": 5,
+      "transport_failed": 1,
+      "independently_validated": false
     }
   },
-  "as_of": "2026-11-12",
+  "as_of": "2026-11-14",
   "release": "v0.3.0-internal.1",
   "content_revision": "2026-11-11.3",
   "tool_version": "0.3.0",

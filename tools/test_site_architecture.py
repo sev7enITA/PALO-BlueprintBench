@@ -7,6 +7,7 @@ import re
 import unittest
 import build_site_architecture as site
 import build_references
+import study_counts
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -32,6 +33,31 @@ class SiteArchitectureTests(unittest.TestCase):
             self.assertIn(name,text)
         self.assertNotIn('Next-cycle',text)
         self.assertFalse(any(n.get('@type')=='Dataset' for n in site.page_graph('overview')['@graph']))
+
+    def test_track_counts_reconcile_without_pooling(self):
+        counts = study_counts.build()
+        self.assertEqual(counts, json.loads((study_counts.DL/'study-counts.json').read_bytes()))
+        policy = counts['policy']
+        # Only verification calls carry statements; a complete call can still omit items.
+        statements = policy['statements']
+        self.assertEqual(statements['assigned'], policy['verification_calls']['assigned'] * 36)
+        self.assertNotEqual(statements['assigned'], policy['calls']['assigned'] * 36)
+        self.assertEqual(sum(statements['missing_by_verification_call_state'].values()), statements['missing'])
+        self.assertEqual(statements['missing_by_verification_call_state']['completed'], 303)
+        self.assertEqual(statements['assigned'], statements['matches_draft'] + statements['disagreements'] + statements['missing'])
+        gen = counts['generation']
+        self.assertEqual(gen['cancelled_supplement_dispatched'], 0)
+        self.assertEqual(gen['configurations'], 3)
+        self.assertEqual(gen['decisions']['assigned'], 1188)
+        self.assertEqual(gen['decisions']['assessed'], 600)
+        for k in ('policy', 'process', 'generation'):
+            calls = counts[k]['calls']
+            self.assertEqual(calls['assigned'], calls['completed'] + calls['incomplete_or_failed'] + calls['not_dispatched'])
+        overview = site.overview()
+        self.assertNotIn('four configurations', overview)
+        self.assertIn('supplement was cancelled before dispatch', overview)
+        self.assertIn('study-counts.json', overview)
+        self.assertEqual(counts['independently_qualified_results'], 0)
 
     def test_navigation_and_page_identity_are_consistent(self):
         filenames=[x[0] for x in site.PAGES.values()]+['PALO_BlueprintBench_Leaderboard.html','PALO_BlueprintBench_NextCycle.html','PALO_BlueprintBench_Diagnostics.html']

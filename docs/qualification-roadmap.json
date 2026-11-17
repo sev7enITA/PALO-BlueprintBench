@@ -3,7 +3,7 @@
   "status": "qualification_protocol_with_development_study_closed_incomplete",
   "independently_qualified": false,
   "numerical_ranks_enabled": false,
-  "current_evidence_release": "study-2026-11-11-six-scenario.1",
+  "current_evidence_release": "study-2026-11-12-real-document.1",
   "gates": [
     {
       "id": "documents",
@@ -69,6 +69,18 @@
     "completion_status_source": "web/downloads/blueprintbench/generation-results.json",
     "model_ids": 3,
     "original_assignments": 27,
-    "supplemental_assignments": 0
+    "supplemental_assignments": 0,
+    "release_tag": "study-2026-11-12-real-document.1",
+    "scope": "specification_generation"
+  },
+  "related_studies": {
+    "process_interpretation": {
+      "release_tag": "study-2026-11-11-six-scenario.1",
+      "results": "web/downloads/blueprintbench/next-cycle-results.json"
+    },
+    "local_review_agent_end_to_end": {
+      "recorded_date": "2026-11-14",
+      "evidence": "internal_tests/2026-11-14-review-agent"
+    }
   }
 }

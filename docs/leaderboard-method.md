@@ -1,8 +1,8 @@
 # BlueprintBench internal test results: method and qualification
 
-Current presentation and schema revision `2026-11-11.5` links the separate six-scenario observation revision `2026-11-11.4` and its GitHub evidence release. Evaluator release metadata remains at its archived publication revision `2026-11-11.3` in `release.json`; it is not a new evaluator release. The source observation snapshot remains frozen as dataset `2026-11-11.2`; its exact SHA-256 is recorded in `release.json`. Dataset metadata identifies those unchanged evidence bytes, while page and release metadata identify the new presentation. These are intentionally distinct versions, not competing current methods.
+The dashboard brings together studies with different tasks and denominators. The policy and historical dataset is frozen at `2026-11-11.2`. Release `v0.3.0-internal.1` packages evaluator and evidence contract 0.3.0 with release metadata `2026-11-11.3`. The six-scenario process interpretation study has observation revision `2026-11-11.4`. The release register records the presentation revision separately under `presentation_revision` (published as `2026-11-11.8` on 12 November) and lists the evidence for each study. [Release and study register](../release.json).
 
-The internal-results dashboard is a research interface for inspecting configurations and evidence. As of 11 November 2026 there are **zero independently qualified results** and no PALO Blueprint Index or numerical model ranks. The interface does not establish superiority over Arena or any other benchmark.
+At the 17 November 2026 review the number of independently qualified results was **zero**. The table supports descriptive sorting. Numerical model ranks and the PALO Blueprint Index require external custody, adjudicated references, a validated measure and independent reproduction. [Qualification gates](qualification-roadmap.json).
 
 ## Separate cohorts
 
@@ -59,9 +59,13 @@ The original manifest describes the source and label author as an engineering as
 
 Automatic reviewer evidence is published separately from model results. API and web/desktop captures are not exchangeable measurement channels. Format-invalid or incomplete captures remain unassessed, not semantic failures. Advisory labels, overlaps with measured model families and prompt differences must stay visible. These records cannot establish reviewer superiority or independent validation.
 
-## Next cycle
+On 14 November the full local review CLI processed six exposed cases once each. Five responses passed the advisory output contract. The Davis-Bacon request timed out and its semantic result is unavailable. Three of the five conforming responses were seeded calibration cases with assistant-draft expectations. Earlier local model and adapter diagnostics use their own configurations and include post-hoc replays. [14 November CLI evidence](../internal_tests/2026-11-14-review-agent/README.md) · [12 November diagnostics](../internal_tests/2026-11-12-local-agent/README.md).
 
-Freeze a discriminating case matrix and annotation rubric before new inference. Prioritise new procurement families and human adjudication over adding model IDs. Necessary coverage and a sufficient sample must be justified by the intended comparison and variance across independent families; no fixed item count guarantees sufficiency. See the [next-cycle protocol and annotation package](next-cycle-plan.md).
+## Process interpretation and specification generation
+
+The six-scenario development bank records zero inference calls **at design freeze**. The subsequent feasibility campaign completed 60 of 60 assigned requests across three configurations with one repetition each. Its six scenarios share a single authoring group and the labels await independent adjudication. The bank manifest binds its original README, protocols and source packets by hash. [Frozen design](../study/next-cycle/README.md) · [Executed campaign](../internal_tests/2026-11-11-next-cycle/README.md).
+
+The real-document specification-generation study used three public procurement documents and assigned 27 calls. Fourteen completed, five were incomplete and eight were never dispatched. Agreement with draft references was 591 of 600 assessed decisions across 1,188 assigned decisions. Of those assignments, nine disagreed, 504 were missing and 84 had output that could not be assessed. The study closed incomplete. [Generation results](../web/downloads/blueprintbench/generation-results.json) · [Tagged evidence](https://github.com/sev7enITA/PALO-BlueprintBench/releases/tag/study-2026-11-12-real-document.1).
 
 ## Qualification study
 

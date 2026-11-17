@@ -4,6 +4,12 @@
   "qualified": false,
   "scope": "Default primary labels, all cases and dimensions. Descriptive counts in alphabetical order; no model ranks or qualified PBI.",
   "context_note": "Each request uses one short synthetic case, not a full repository. Prompt-token range includes instructions and payload and is provider-tokenizer dependent. Source byte counts exclude identifiers and separators. Advertised context is a catalogue ceiling, not tested capacity.",
+  "field_notes": {
+    "provider": "Requested serving route. Reported providers are drawn from dispatched calls with a returned provider identity.",
+    "reasoning": "Requested reasoning setting. Endpoint support and observations are recorded separately.",
+    "accounting_complete": "Every assignment has either a provider-reported charge or a documented pre-call zero.",
+    "cost_comparison_eligible": "All assigned calls completed and every charge is documented."
+  },
   "cases": [
     {
       "case": "purchase-approval",
@@ -38,6 +44,14 @@
       "observed_prompt_tokens_max": 1327,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Nebius"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 324,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -51,6 +65,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.0469119,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -67,6 +85,14 @@
       "observed_prompt_tokens_max": 2045,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Anthropic"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 322,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -80,6 +106,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.361496,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/c85624939bde546d67f3869c656cfb8b97b7ae00/internal_tests/2026-11-11-frontier"
     },
     {
@@ -96,6 +126,14 @@
       "observed_prompt_tokens_max": 1154,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Cohere"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 8,
+      "translation_assigned_calls": 9,
       "label_matches": 324,
       "assigned_labels": 324,
       "complete_calls": 17,
@@ -109,6 +147,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": false,
       "accounting_complete": true,
+      "cost_comparison_eligible": false,
+      "comparable_cost_usd": null,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -125,6 +167,14 @@
       "observed_prompt_tokens_max": 1210,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Relace"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 288,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -138,6 +188,10 @@
       "classification_coverage": 0.8888888888888888,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.012894476,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -154,6 +208,14 @@
       "observed_prompt_tokens_max": 1197,
       "prompt_usage_records": 17,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Baidu"
+      ],
+      "provider_identity_records": 17,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 8,
+      "translation_assigned_calls": 9,
       "label_matches": 321,
       "assigned_labels": 324,
       "complete_calls": 17,
@@ -167,6 +229,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": false,
       "accounting_complete": false,
+      "cost_comparison_eligible": false,
+      "comparable_cost_usd": null,
+      "unknown_cost_count": 1,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -183,6 +249,12 @@
       "observed_prompt_tokens_max": null,
       "prompt_usage_records": 0,
       "dispatched_calls": 0,
+      "reported_providers": [],
+      "provider_identity_records": 0,
+      "verification_complete_calls": 0,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 0,
+      "translation_assigned_calls": 9,
       "label_matches": 0,
       "assigned_labels": 324,
       "complete_calls": 0,
@@ -195,7 +267,11 @@
       "agreement_received": null,
       "classification_coverage": 0.0,
       "all_calls_complete": false,
-      "accounting_complete": false,
+      "accounting_complete": true,
+      "cost_comparison_eligible": false,
+      "comparable_cost_usd": null,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 18,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-legacy-extension"
     },
     {
@@ -212,6 +288,14 @@
       "observed_prompt_tokens_max": 1521,
       "prompt_usage_records": 17,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Google AI Studio"
+      ],
+      "provider_identity_records": 17,
+      "verification_complete_calls": 8,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 288,
       "assigned_labels": 324,
       "complete_calls": 17,
@@ -225,6 +309,10 @@
       "classification_coverage": 0.8888888888888888,
       "all_calls_complete": false,
       "accounting_complete": false,
+      "cost_comparison_eligible": false,
+      "comparable_cost_usd": null,
+      "unknown_cost_count": 1,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/c85624939bde546d67f3869c656cfb8b97b7ae00/internal_tests/2026-11-11-frontier"
     },
     {
@@ -241,6 +329,14 @@
       "observed_prompt_tokens_max": 1207,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Wafer"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 324,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -254,6 +350,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.0364313253,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -270,6 +370,14 @@
       "observed_prompt_tokens_max": 1231,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "OpenAI"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 324,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -283,6 +391,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.1033389,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/c85624939bde546d67f3869c656cfb8b97b7ae00/internal_tests/2026-11-11-frontier"
     },
     {
@@ -299,6 +411,14 @@
       "observed_prompt_tokens_max": 1201,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Tencent"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 321,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -312,6 +432,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.3030276935,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -328,6 +452,14 @@
       "observed_prompt_tokens_max": 1303,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Mistral"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 315,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -341,6 +473,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.18685044,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -357,6 +493,14 @@
       "observed_prompt_tokens_max": 1207,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Nex AGI"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 323,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -370,6 +514,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.00945436,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -386,6 +534,14 @@
       "observed_prompt_tokens_max": 1329,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Alibaba"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 322,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -399,6 +555,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.658176,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -415,6 +575,14 @@
       "observed_prompt_tokens_max": 1197,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "InferenceNet"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 8,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 62,
       "assigned_labels": 324,
       "complete_calls": 17,
@@ -428,6 +596,10 @@
       "classification_coverage": 0.6049382716049383,
       "all_calls_complete": false,
       "accounting_complete": true,
+      "cost_comparison_eligible": false,
+      "comparable_cost_usd": null,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-legacy-extension"
     },
     {
@@ -444,6 +616,14 @@
       "observed_prompt_tokens_max": 1180,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "InferenceNet"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 47,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -457,6 +637,10 @@
       "classification_coverage": 0.45987654320987653,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.00146637,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -473,6 +657,14 @@
       "observed_prompt_tokens_max": 1320,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Upstage"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 324,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -486,6 +678,10 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.01259505,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -502,6 +698,14 @@
       "observed_prompt_tokens_max": 1455,
       "prompt_usage_records": 15,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Darkbloom"
+      ],
+      "provider_identity_records": 15,
+      "verification_complete_calls": 6,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 216,
       "assigned_labels": 324,
       "complete_calls": 15,
@@ -515,6 +719,10 @@
       "classification_coverage": 0.6666666666666666,
       "all_calls_complete": false,
       "accounting_complete": false,
+      "cost_comparison_eligible": false,
+      "comparable_cost_usd": null,
+      "unknown_cost_count": 3,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-expansion"
     },
     {
@@ -531,6 +739,14 @@
       "observed_prompt_tokens_max": 1417,
       "prompt_usage_records": 18,
       "dispatched_calls": 18,
+      "reported_providers": [
+        "Darkbloom"
+      ],
+      "provider_identity_records": 18,
+      "verification_complete_calls": 9,
+      "verification_assigned_calls": 9,
+      "translation_complete_calls": 9,
+      "translation_assigned_calls": 9,
       "label_matches": 324,
       "assigned_labels": 324,
       "complete_calls": 18,
@@ -544,69 +760,73 @@
       "classification_coverage": 1.0,
       "all_calls_complete": true,
       "accounting_complete": true,
+      "cost_comparison_eligible": true,
+      "comparable_cost_usd": 0.0098111,
+      "unknown_cost_count": 0,
+      "not_incurred_calls": 0,
       "evidence_url": "https://github.com/sev7enITA/PALO-BlueprintBench/tree/2b054692baea4ca1a892e3d39453a76097a64f74/internal_tests/2026-11-11-legacy-extension"
     }
   ],
   "historical_diagnostics": [
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "baidu/ernie-5.5-flash-preview",
       "name": "Baidu: ERNIE-5.5-Flash-Preview",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     },
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "nex-agi/nex-n2.6",
       "name": "Nex AGI: Nex-N2.6",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     },
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "tencent/hy4",
       "name": "Tencent: Hy4",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     },
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "reflection/beam-1.0-501b-a23b",
       "name": "Reflection: Beam 1.0 501B A23B",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     },
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "prism-ml/ternary-bonsai-2-9b",
       "name": "PrismML: Ternary Bonsai 2 9B",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     },
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "mistralai/mistral-large-4-0",
       "name": "Mistral: Mistral Large 4",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     },
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "upstage/solar-mini4",
       "name": "Upstage: Solar Mini 4",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     },
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "cohere/command-a-plus",
       "name": "Cohere: Command A+",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     },
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "sakana/fugu-max",
       "name": "Sakana: Fugu Max",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     },
     {
       "cohort": "historical_adapter_diagnostics",
-      "id": null,
+      "id": "inference-net/schematron-v2-small",
       "name": "Inference.net: Schematron V2 Small",
-      "reason": "Different task, settings and evidence contract; retained separately from internal procurement tests."
+      "reason": "Three historical adapter passages, with configuration and evidence specific to that study."
     }
   ],
   "external_reference_count": 35,

@@ -25,9 +25,9 @@ const output = process.env.PALO_SCREENSHOT_DIR || fs.mkdtempSync(path.join(os.tm
   assert.equal(await page.locator('.brand-resources').count(),0);
   assert.equal(await page.inputValue('#sort-select'),'name');
   assert.equal((await rows()).length,18);
-  assert((await page.locator('h1').innerText()).includes('Internal test'));
+  assert.equal(await page.locator('h1').innerText(), 'Policy Interpretation');
   const initial=await exportJSON();
-  assert.equal(initial.publication_revision,'2026-11-11.3');
+  assert.equal(initial.publication_revision, await page.locator('meta[name="palo-publication-revision"]').getAttribute('content'));
   assert.equal(initial.dataset_version,'2026-11-11.2');
   assert.equal(initial.qualified,false);
   assert(initial.models.every(m=>!Object.keys(m).some(k=>k.includes('rank'))));
@@ -43,6 +43,27 @@ const output = process.env.PALO_SCREENSHOT_DIR || fs.mkdtempSync(path.join(os.tm
   const gemini=initial.models.find(m=>m.model.startsWith('google/'));
   assert.equal(gemini.conditional_label_agreement,1);assert.equal(gemini.missing,36);assert(gemini.classification_coverage<1);
   const blocked=initial.models.find(m=>m.model==='sakana/fugu-max');assert.equal(blocked.conditional_label_agreement,null);assert.equal(blocked.missing,324);
+  assert.equal(blocked.known_charge_usd,0);
+  assert.equal(blocked.accounting_complete,true);
+  assert.equal(blocked.dispatched_calls,0);
+  assert.equal(blocked.cost_comparison_eligible,false);
+  assert.equal(blocked.comparable_cost_usd,null);
+  assert.equal(blocked.cost_per_complete_call_usd,null);
+  const blockedRow=page.locator('#model-table tr[data-model="sakana/fugu-max"]');
+  assert.match(await blockedRow.innerText(),/0\.000000\s+No provider call/);
+  assert(gemini.known_charge_usd>0 && gemini.unknown_cost_calls>0);
+  assert.equal(gemini.accounting_complete,false);
+  assert.equal(gemini.cost_comparison_eligible,false);
+  await page.check('#known-only');
+  assert((await rows()).includes(blocked.model));
+  assert(!(await rows()).includes(gemini.model));
+  await page.uncheck('#known-only');
+  await page.locator('[data-sort="cost"]').click();
+  const byCost=(await exportJSON()).models;
+  assert(byCost.every(m=>m.comparable_cost_usd===(m.cost_comparison_eligible?m.known_charge_usd:null)));
+  const lastEligible=byCost.findLastIndex(m=>m.cost_comparison_eligible);
+  assert(lastEligible>=0 && lastEligible<byCost.length-1);
+  assert(byCost.slice(0,lastEligible+1).every(m=>m.cost_comparison_eligible));
   await page.selectOption('#country-filter','US');
   const filtered=await exportJSON();assert(filtered.models.length<18);assert(filtered.models.every(m=>m.developer_countries.some(c=>c.code==='US')));
   assert.equal(new URL(page.url()).searchParams.get('time_metric'),'agreement');
@@ -58,6 +79,15 @@ const output = process.env.PALO_SCREENSHOT_DIR || fs.mkdtempSync(path.join(os.tm
   }
   const waiting=page.waitForEvent('download');await page.click('#download-csv');const csv=fs.readFileSync(await (await waiting).path(),'utf8');
   for(const field of ['conditional_label_agreement','classification_coverage','classified','assigned','missing','publication_revision','developer_countries','sort_by','view_url'])assert(csv.includes('"'+field+'"'),field);
+  const csvLines=csv.replace(/^\uFEFF/,'').split('\r\n');
+  function csvCells(line) {
+    return [...line.matchAll(/(?:^|,)"((?:[^"]|"")*)"(?=,|$)/g)].map(match=>match[1].replaceAll('""','"'));
+  }
+  const headers=csvCells(csvLines[0]);
+  const blockedCSV=csvLines.slice(1).map(csvCells).find(row=>row[headers.indexOf('model')]===blocked.model);
+  for(const [column,expected] of Object.entries({known_charge_usd_whole_cohort:'0',dispatched_calls_whole_cohort:'0',accounting_coverage_complete:'true',cost_comparison_eligible:'false',comparable_cost_usd:'',cost_per_complete_call_usd:''})){
+    assert.equal(blockedCSV[headers.indexOf(column)],expected,column);
+  }
   for(const field of ['metric_rank','rank_eligible','rank_metric','rank_scope'])assert(!csv.includes('"'+field+'"'),field+' removed');
   await page.click('#reset-filters');await page.locator('[data-compare]').first().check();await page.check('#selected-only');assert.equal((await rows()).length,1);assert(await page.locator('#comparison').isVisible());
   await page.click('#clear-comparison');await page.selectOption('#dimension-filter','threshold');const scoped=await exportJSON();assert(scoped.models.every(m=>m.assigned<324));
@@ -65,12 +95,13 @@ const output = process.env.PALO_SCREENSHOT_DIR || fs.mkdtempSync(path.join(os.tm
   await page.click('[data-view="operations"]');assert(await page.locator('#kpi-controls').isHidden());assert((await exportJSON()).records.length>0);
   await page.click('[data-cohort="historical"]');assert.equal((await exportJSON()).models.length,10);
   await page.click('[data-cohort="all"]');assert.equal((await exportJSON()).models.length,28);
+  assert.equal(await page.locator('#tab-all span').innerText(),'28');
   await page.click('[data-cohort="qualified"]');assert(await page.locator('#download-json').isDisabled());
   await page.goto(url,{waitUntil:'networkidle'});await page.locator('#workspace').evaluate(el=>el.scrollIntoView({block:'start'}));await page.screenshot({path:path.join(output,'descriptive-desktop.png')});
   for(const width of [320,375,768,1440]){await page.setViewportSize({width,height:900});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'page overflow '+width);if(width===375){await page.locator('#workspace').evaluate(el=>el.scrollIntoView({block:'start'}));await page.screenshot({path:path.join(output,'descriptive-mobile.png')});}}
   await page.route('**/model-origins.json',route=>route.abort());await page.goto(url,{waitUntil:'networkidle'});await page.waitForSelector('#model-table');assert.equal((await rows()).length,18);
   await page.selectOption('#kpi-columns','all');assert((await page.locator('#model-table').innerText()).includes('Unavailable'));
   assert.deepEqual(errors,[]);
-  const report={status:'passed',origin,models:18,checks:['numeric ranks absent in UI and exports','alphabetical default and stale rank URL handling','fixed denominator and conditional agreement','missing classifications separate','country filters and provenance','five KPI sorts both directions','CSV and JSON','semantic filters and sensitivity','comparison selection','operations and cohort separation','reviewer panels and badge absent','metadata outage','320/375/768/1440 responsive'],screenshots:['descriptive-desktop.png','descriptive-mobile.png']};
+  const report={status:'passed',origin,models:18,checks:['numeric ranks absent in UI and exports','alphabetical default and stale rank URL handling','fixed denominator and conditional agreement','missing classifications separate','blocked, partial and comparable costs in table and exports','configuration count across cohorts','country filters and provenance','five KPI sorts both directions','CSV and JSON','semantic filters and sensitivity','comparison selection','operations and cohort separation','reviewer panels and badge absent','metadata outage','320/375/768/1440 responsive'],screenshots:['descriptive-desktop.png','descriptive-mobile.png']};
   fs.writeFileSync(path.join(output,'descriptive-verification.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));await browser.close();
 })().catch(error=>{console.error(error);process.exit(1)});
