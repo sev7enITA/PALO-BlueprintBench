@@ -190,7 +190,7 @@ def dataset_graph(data,url):
     graph.append({'@type':'WebPageElement','@id':roster_id,'url':roster_id,
         'name':'Model roster, descriptive observations and tested context',
         'description':'18 internal configurations in the default primary-label, all-case scope. Alphabetical order, conditional draft-label agreement, fixed assignments and missing counts; no model ranks. Observed prompt-token ranges are distinct from advertised context ceilings. Ten historical configurations are unranked; 35 external benchmark references were not executed. CSV and JSON exports reproduce this fixed scope.',
-        'associatedMedia':[{'@type':'DataDownload','contentUrl':SITE+'downloads/blueprintbench/model-roster.csv','encodingFormat':'text/csv'},
+        'associatedMedia':[{'@type':'DataDownload','contentUrl':SITE+'downloads/blueprintbench/model-roster.csv?v='+hashlib.sha256((WEB/'downloads/blueprintbench/model-roster.csv').read_bytes()).hexdigest()[:16],'encodingFormat':'text/csv'},
                            {'@type':'DataDownload','contentUrl':SITE+'downloads/blueprintbench/model-roster.json','encodingFormat':'application/json'}]})
     next_dataset = build_next_cycle.schema(build_next_cycle.build())['@graph'][1]
     graph.append(next_dataset)

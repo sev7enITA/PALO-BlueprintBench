@@ -32,6 +32,11 @@ const output = process.env.PALO_SCREENSHOT_DIR || fs.mkdtempSync(path.join(os.tm
   assert.equal(initial.qualified,false);
   assert(initial.models.every(m=>!Object.keys(m).some(k=>k.includes('rank'))));
   const roster=await (await page.request.get(origin+'/downloads/blueprintbench/model-roster.json')).json();
+  const csvUrl = new URL(await page.locator('#model-roster a[download]').first().getAttribute('href'),origin);
+  const csvResponse = await page.request.get(csvUrl.href);
+  assert.equal(csvResponse.status(),200);
+  const csvDigest = require('node:crypto').createHash('sha256').update(await csvResponse.body()).digest('hex');
+  assert.equal(csvUrl.searchParams.get('v'),csvDigest.slice(0,16));
   for (const model of initial.models) {
     const row=roster.rows.find(entry=>entry.id===model.model);
     assert.equal(model.cost_comparison_eligible,row.cost_comparison_eligible,model.model);
