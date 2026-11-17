@@ -31,6 +31,12 @@ const output = process.env.PALO_SCREENSHOT_DIR || fs.mkdtempSync(path.join(os.tm
   assert.equal(initial.dataset_version,'2026-11-11.2');
   assert.equal(initial.qualified,false);
   assert(initial.models.every(m=>!Object.keys(m).some(k=>k.includes('rank'))));
+  const roster=await (await page.request.get(origin+'/downloads/blueprintbench/model-roster.json')).json();
+  for (const model of initial.models) {
+    const row=roster.rows.find(entry=>entry.id===model.model);
+    assert.equal(model.cost_comparison_eligible,row.cost_comparison_eligible,model.model);
+    assert.equal(model.comparable_cost_usd,row.comparable_cost_usd,model.model);
+  }
   const names=initial.models.map(m=>m.name);assert.deepEqual(names,[...names].sort((a,b)=>a.localeCompare(b)));
   for(const m of initial.models){
     assert.equal(m.label_matches+m.disagreements+m.missing,m.assigned);

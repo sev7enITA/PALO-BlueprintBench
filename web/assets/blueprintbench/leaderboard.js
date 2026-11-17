@@ -46,7 +46,7 @@
   }
   function comparableCharge(model) {
     const dispatched = attemptedRecords(model.id).length;
-    return dispatched > 0 && dispatched === model.assigned_calls && chargeCoverageComplete(model)
+    return dispatched > 0 && dispatched === model.assigned_calls && model.completed_calls === model.assigned_calls && chargeCoverageComplete(model)
       ? model.provider_reported_cost_usd : null;
   }
   const elapsedValue = r => r.state==='not_run'?null:r.elapsed_seconds;
@@ -217,6 +217,9 @@
       const settled = chargeCoverageComplete(m);
       const label = settled ? money(m.provider_reported_cost_usd) : 'Unknown';
       return `${label}<span class="number-note">No provider call</span>`;
+    }
+    if (chargeCoverageComplete(m) && m.completed_calls < m.assigned_calls) {
+      return `${money(m.provider_reported_cost_usd)}<span class="number-note">Recorded charge. Cost comparison requires all assigned calls to complete.</span>`;
     }
     return `${money(m.provider_reported_cost_usd)}${m.unknown_cost_calls?`<br><span class="unknown-tag">+ ${m.unknown_cost_calls} unknown charge(s)</span>`:''}${!chargeCoverageComplete(m)?'<span class="number-note">Partial accounting</span>':''}`;
   }
